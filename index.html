@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Franco Rivero — Developer</title>
+<meta name="description" content="Franco Rivero: LLM agents, automations and Android apps that run every day.">
+<meta property="og:title" content="Franco Rivero — Developer">
+<meta property="og:description" content="I ship things I actually use.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 Manrope,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.mono{font-family:"JetBrains Mono",Consolas,monospace}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;padding:13px 22px;border-radius:99px;border:1px solid var(--line);transition:transform .18s}
+.btn:hover{transform:translateY(-2px)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+
+/* ---------- visuals (shared) ---------- */
+.ui{--u-bg:rgba(255,255,255,.06);--u-line:rgba(255,255,255,.11);--u-ink:#eef0f8;--u-mute:#9a9fb8;color:var(--u-ink);font-size:13px;line-height:1.4}
+.box{background:var(--u-bg);border:1px solid var(--u-line);border-radius:12px;padding:10px 12px}
+.report{display:grid;gap:7px}
+.report .box{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.report small{display:block;color:var(--u-mute)}
+.score{font:600 12px "JetBrains Mono",monospace;padding:3px 8px;border-radius:8px;background:rgba(74,222,128,.16);color:#6ee7a0}
+.score.mid{background:rgba(251,191,36,.16);color:#fcd34d}
+.wave{display:flex;align-items:center;justify-content:center;gap:4px;height:54px}
+.wave i{width:4px;border-radius:4px;background:linear-gradient(#a5b4fc,#e879f9);animation:w 1.1s ease-in-out infinite alternate}
+@keyframes w{from{transform:scaleY(.3)}}
+.say{max-width:85%;padding:8px 12px;border-radius:14px;margin-top:7px}
+.say.me{margin-left:auto;background:#6366f1;color:#fff;border-bottom-right-radius:4px}
+.say.it{background:var(--u-bg);border:1px solid var(--u-line);border-bottom-left-radius:4px}
+.notes{display:grid;gap:7px}
+.notes .box{display:flex;gap:10px;align-items:center}
+.dot{width:9px;height:9px;border-radius:9px;flex:none}
+.ring{width:128px;height:128px;border-radius:50%;margin:auto;display:grid;place-items:center;background:conic-gradient(#fb7185 0 68%,rgba(255,255,255,.1) 0)}
+.ring div{width:104px;height:104px;border-radius:50%;background:var(--ring,#151522);display:grid;place-content:center;text-align:center}
+.ring b{font:600 26px "JetBrains Mono",monospace}
+.bars{display:grid;gap:11px}
+.bars p{display:flex;justify-content:space-between}
+.bars u{display:block;height:7px;border-radius:7px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:4px}
+.bars s{display:block;height:100%;border-radius:7px;text-decoration:none}
+.pulse polyline{fill:none;stroke:#34d399;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:640;animation:p 3.2s linear infinite}
+@keyframes p{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}
+.pulse{width:100%;height:auto;display:block}
+.net{width:100%;height:auto;display:block}
+
+
+body{background:#07070d;color:#eef0f8;overflow-x:clip}
+:root{--line:rgba(255,255,255,.13)}
+.glow{position:absolute;inset:-200px -100px auto;height:900px;background:radial-gradient(45% 50% at 22% 42%,rgba(99,102,241,.42),transparent 70%),radial-gradient(40% 45% at 78% 32%,rgba(232,121,249,.26),transparent 70%),radial-gradient(35% 35% at 55% 68%,rgba(34,211,238,.18),transparent 70%);filter:blur(20px);pointer-events:none}
+.page{position:relative;padding:0 14px 60px}
+.hero{max-width:1240px;margin:0 auto;min-height:92vh;display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:34px clamp(10px,4vw,48px) 54px}
+.pill{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.pill i{width:8px;height:8px;border-radius:8px;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.2)}
+h1{font-size:clamp(40px,9.4vw,136px);font-weight:800;letter-spacing:-.06em;line-height:.9;text-transform:uppercase}
+.grad{background:linear-gradient(95deg,#a5b4fc,#f0abfc 50%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:26px}
+.foot p{color:#a9adc4;font-size:19px;max-width:520px}
+.btn.main{background:#fff;color:#0b0b12;border-color:#fff}
+.panel{max-width:1240px;margin:0 auto 16px;min-height:560px;border:1px solid var(--line);border-radius:34px;padding:clamp(26px,5.5vw,70px);display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;overflow:hidden;background:radial-gradient(60% 90% at 82% 45%,rgba(var(--c),.34),transparent 70%),linear-gradient(180deg,#14141f,#0c0c14);box-shadow:0 -20px 40px rgba(0,0,0,.35)}
+.k{font:600 12px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.14em;color:rgb(var(--c))}
+h2{font-size:clamp(36px,5.2vw,66px);font-weight:800;letter-spacing:-.045em;line-height:1;margin:16px 0 20px}
+.panel p{color:#b4b8cd;font-size:17px;max-width:490px}
+.panel .why{border-left:2px solid rgb(var(--c));padding-left:14px;color:#dde0ee;font-size:15px;margin-top:18px}
+.panel .tags{margin-top:24px}
+.phone{width:min(330px,100%);margin:auto;background:#101019;border:1px solid rgba(255,255,255,.2);border-radius:42px;padding:36px 16px 24px;min-height:420px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 0 0 7px #05050a,0 40px 90px -10px rgba(var(--c),.45);transform:rotate(3deg);--ring:#101019;position:relative}
+.phone:before{content:"";position:absolute;top:12px;left:50%;width:76px;height:7px;margin-left:-38px;border-radius:9px;background:#05050a}
+.rest{max-width:1240px;margin:70px auto 0;position:relative}
+.rest>h2{text-transform:uppercase}
+.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.tile{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:14px;transition:border-color .25s,transform .25s}
+.tile:hover,.mini:hover{border-color:rgba(165,180,252,.55);transform:translateY(-3px)}
+.tile h3{font-size:22px;letter-spacing:-.02em}
+.tile p{color:#a9adc4;font-size:14.5px}
+.tile .vis{margin-top:auto}
+.minis{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px}
+.mini{flex:1 1 340px;border:1px solid var(--line);border-radius:20px;padding:20px 22px;transition:border-color .25s,transform .25s}
+.mini p{color:#9a9fb8;font-size:14px}
+footer{max-width:1240px;margin:0 auto;padding:110px 10px 20px;text-align:center}
+footer h2{text-transform:uppercase;font-size:clamp(40px,8vw,104px)}
+footer .btns{justify-content:center;margin-top:28px}
+.panel p.sub{color:#eef0f8;font-size:21px;font-weight:600;line-height:1.4;margin-bottom:14px}
+.panel ul{list-style:none;margin-top:18px;max-width:500px}
+.panel li{position:relative;padding-left:20px;color:#c9cde0;font-size:15px;margin-bottom:7px}
+.panel li:before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:7px;background:rgb(var(--c))}
+@media (max-width:860px){.panel,.bento{grid-template-columns:1fr}.panel{gap:34px}.hero{min-height:88vh}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const MAIL="riverofranco0926@gmail.com", IN="https://www.linkedin.com/in/franco-rivero-8848802a4";
+const P={
+ voice:{n:"Victoria",h:"My own voice assistant, from the microphone to the answer.",
+  o:"I wake it with a word or a button and talk to it like a person. It turns speech into text, a Claude-based brain decides which of 44 tools to use, and it answers out loud. It has memory and a task log.",
+  li:["Checks my agenda and weekly plan, takes notes, sends WhatsApp messages","Plays and controls Spotify by voice","Hands heavy work to other agents and calls me back when they finish","Calls me every night to review the day, and respects Do Not Disturb"],
+  d:"Replies are synthesized sentence by sentence, so it starts talking before the whole answer is ready.",t:["Kotlin","Claude API","Azure Speech","Linux"]},
+ agent:{n:"Job watcher",h:"An agent that searches for work so I don't have to scroll.",
+  o:"Three times a week it goes through job boards and company career pages, reads the postings, judges each one against my profile and sends me only what is new, with the reason it fits.",
+  li:["Remembers every posting it has seen, so nothing is repeated","Pay, hours and requirements in one mobile report","Never applies or fills in forms on my behalf"],
+  d:"The model only judges. Code keeps the memory and checks coverage: no report goes out until the tool log shows every required source was opened, with a time limit.",t:["Python","Claude Code","Linux","Cron"]},
+ course:{n:"Course watcher",h:"My university deadlines, watched around the clock.",
+  o:"Every hour it compares the university platform with the previous snapshot. When something is new, an agent decides whether it matters, looks into it and tells me in plain words.",
+  li:["Reminders 48 h, 24 h, the same day and 3 h before each deadline","Skips what I already submitted","One evening digest for everything that is not urgent"],
+  d:"Keyword rules missed real assignments. Model judgement replaced them, with a plain list as fallback if the model fails.",t:["Python","LLM","Cron"]},
+ block:{n:"AppBlocker",h:"One window a day for social media. Then it closes.",
+  o:"The first time I open Instagram or TikTok it asks whether to start today's window. From then the clock runs, whether I use it or not, and the apps close when it ends.",
+  li:["Runs on phone, tablet and PC","Warns me if an update switched its permission off"],
+  d:"Limits are fixed at build time on purpose: a blocker I can edit from the phone does not block anything.",t:["Android","Kotlin","Python"]},
+ money:{n:"Expense tracker",h:"Log an expense in one tap.",
+  o:"A quick-settings tile opens a popup to record it. Offline entries are queued and sent later without duplicates, and each category is tracked against its limit. Daily backups.",t:["Android","Self-hosted"]},
+ beat:{n:"Outage monitoring",h:"If my servers go quiet, I find out.",
+  o:"Both send a heartbeat every 5 minutes to an outside service, so a power or network cut is noticed even when the machine that would warn me is the one that is down.",t:["Linux","Healthchecks"]}
+};
+const MORE=[
+ ["Hermes","The WhatsApp gateway for everything else: it answers commands and delivers every alert, report and file my other systems send.","Node.js"],
+ ["Study planner","Keeps my agenda and a log of what actually happened, rebuilds the week when something changes and sends it as a card.","LLM agent · Python"],
+ ["Lecture library","Downloads my courses' recorded lectures with subtitles and transcripts, streams them to any device and tracks what I watched.","Self-hosted · Streaming"],
+ ["System map","An app with one card per system. When code changes, an agent rewrites its card.","LLM · Android"],
+ ["Over-the-air updates","My Android apps update themselves from my server and upload their error logs.","Android · Linux"],
+ ["AntiMareo","Dots on the screen edges move with the car, so you can read without getting sick.","Android · Sensors"],
+ ["Gym timer","A rest timer between sets that starts without unlocking the phone.","Android"],
+ ["School timetabling","Next up: schedules that respect teachers, rooms and constraints.","Django · OR-Tools"]
+];
+
+const wave=()=>`<div class="wave">${[22,34,18,46,30,52,26,40,20,48,32,16,38,24].map((h,i)=>`<i style="height:${h}px;animation-delay:${i*-.13}s"></i>`).join("")}</div>`;
+const rows=(a)=>a.map(([c,t,s])=>`<div class="box"><i class="dot" style="background:${c}"></i><span><b>${t}</b><br><span style="color:var(--u-mute)">${s}</span></span></div>`).join("");
+const VIS={
+ agent:()=>`<div class="ui report"><div class="mono" style="color:var(--u-mute)">3 new today · example</div>${[["AI Engineer, junior","Remote · LatAm","92",""],["Python developer","Hybrid · Montevideo","84",""],["Data analyst","On site","61","mid"]].map(([t,s,n,c])=>`<div class="box"><span><b>${t}</b><small>${s}</small></span><span class="score ${c}">${n}</span></div>`).join("")}</div>`,
+ voice:()=>`<div class="ui">${wave()}<div class="say me">What do I have today?</div><div class="say it">Two classes, and a project due Friday.</div></div>`,
+ course:()=>`<div class="ui notes">${rows([["#fb7185","Assignment due in 3 h","Not submitted yet"],["#fbbf24","New project posted","Due Friday"],["#60a5fa","Daily digest","2 minor updates"]])}</div>`,
+ block:()=>`<div class="ui"><div class="ring"><div><b>3:12</b><span style="color:var(--u-mute)">left today</span></div></div></div>`,
+ money:()=>`<div class="ui bars">${[["Food",72,"#fbbf24"],["Transport",41,"#34d399"],["Going out",93,"#fb7185"]].map(([n,v,c])=>`<div><p><span>${n}</span><span class="mono">${v}%</span></p><u><s style="width:${v}%;background:${c}"></s></u></div>`).join("")}</div>`,
+ beat:()=>`<div class="ui"><svg class="pulse" viewBox="0 0 300 70"><polyline points="0,40 40,40 52,40 60,16 70,60 80,40 130,40 142,40 150,12 160,62 170,40 230,40 240,18 250,58 260,40 300,40"/></svg><div class="mono" style="display:flex;justify-content:space-between;color:var(--u-mute)"><span>server 1 ● ok</span><span>server 2 ● ok</span></div></div>`
+};
+const tags=t=>`<div class="tags">${t.map(x=>`<span>${x}</span>`).join("")}</div>`;
+const contact=`<div class="btns"><a class="btn main" href="mailto:${MAIL}">Get in touch →</a><a class="btn" href="${IN}">LinkedIn</a></div>`;
+
+
+const CASOS=[["voice","Voice assistant · in production","232,121,249"],["agent","AI agent · in production","129,140,248"],["course","Automation · in production","52,211,153"],["block","Android · in daily use","251,113,133"]];
+document.getElementById("app").innerHTML=`<div class="glow"></div><div class="page">
+<header class="hero rise"><span class="pill"><i></i>Franco Rivero · Developer · Uruguay · open to work</span>
+<h1>I ship things<br><span class="grad">I actually use.</span></h1>
+<div class="foot"><p>Computer Engineering student. I build LLM agents, automations and Android apps, and run them on my own Linux servers.</p>${contact}</div></header>
+${CASOS.map(([id,k,c])=>`<section class="panel" style="--c:${c}"><div><div class="k">${k}</div><h2>${P[id].n}</h2><p class="sub">${P[id].h}</p><p>${P[id].o}</p><ul>${P[id].li.map(x=>`<li>${x}</li>`).join("")}</ul><p class="why">${P[id].d}</p>${tags(P[id].t)}</div><div class="phone">${VIS[id]()}</div></section>`).join("")}
+<div class="rest"><h2>Also <span class="grad">built</span></h2><div class="bento">${["money","beat"].map(id=>`<article class="tile"><h3>${P[id].n}</h3><p>${P[id].o}</p><div class="vis">${VIS[id]()}</div>${tags(P[id].t)}</article>`).join("")}</div>
+<div class="minis">${MORE.map(([n,o,s])=>`<div class="mini"><b>${n}</b><p>${o}</p><p class="mono" style="font-size:11.5px;margin-top:10px">${s}</p></div>`).join("")}</div></div>
+<footer><h2>Let's build <span class="grad">something.</span></h2>${contact}</footer></div>`;
+</script>
+</body>
+</html>
