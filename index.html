@@ -160,6 +160,22 @@ h2{font-size:clamp(36px,5.2vw,66px);font-weight:800;letter-spacing:-.045em;line-
 .ab .go{background:#3D8BFF;border-radius:12px;padding:12px;font-weight:700;font-size:14px;box-shadow:0 6px 20px -6px rgba(0,0,0,.5)}
 .ab .no{margin-top:10px;border:1px solid rgba(255,255,255,.45);border-radius:12px;padding:11px;font-weight:600;font-size:14px}
 
+/* Documentos: one document per screen */
+.phone.docs{justify-content:flex-start;padding:40px 18px 24px;background:radial-gradient(120% 70% at 20% 0%,rgba(129,140,248,.28),transparent 60%),radial-gradient(90% 60% at 100% 100%,rgba(232,121,249,.22),transparent 60%),#0b0b16}
+.docs .ui{width:100%}
+.docs .pos{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mute);letter-spacing:.08em;display:flex;justify-content:space-between;margin-bottom:12px}
+.docs .idc{aspect-ratio:85.6/54;border-radius:14px;padding:12px 14px;background:linear-gradient(135deg,#3b3f9e,#7c3aed 55%,#c026d3);border:1px solid rgba(255,255,255,.25);box-shadow:0 18px 40px -14px rgba(124,58,237,.8);display:flex;flex-direction:column;justify-content:space-between;color:#fff;transform:perspective(900px) rotateY(-9deg);margin-right:10px}
+.docs .idc small{font-size:9px;letter-spacing:.14em;opacity:.8}
+.docs .idc .row{display:flex;gap:10px;align-items:center}
+.docs .idc .ph{width:38px;height:46px;border-radius:7px;background:rgba(255,255,255,.22)}
+.docs .idc .ln{height:7px;border-radius:4px;background:rgba(255,255,255,.4);margin:5px 0}
+.docs .flip{font-size:11px;color:var(--mute);text-align:center;margin:10px 0 14px}
+.docs .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.docs .chips span{font-size:12px;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 10px;color:#eef0f8;background:rgba(255,255,255,.05)}
+.docs .chips span.ok{border-color:rgba(52,211,153,.7);color:#6ee7b7}
+.docs .btn{display:block;width:auto;background:#fff;color:#0b0b16;border-radius:999px;padding:11px;text-align:center;font-weight:800;font-size:14px}
+.docs .next{margin-top:14px;border-radius:14px;height:34px;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);font-size:11px;color:var(--mute);display:flex;align-items:center;padding:0 12px}
+
 /* also built */
 .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .tile{--c:165,180,252;background:linear-gradient(180deg,rgba(var(--c),.09),rgba(255,255,255,.015));border:1px solid rgba(var(--c),.24);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px;transition:border-color .25s,transform .25s;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
@@ -364,6 +380,38 @@ footer .fine{color:#6b7092;font-size:13px;margin-top:60px}
       <div class="no">No, go back</div>
     </div>
     <p class="cap">The app's real prompt, translated from Spanish.</p>
+  </div>
+</section>
+
+<!-- ============ DOCUMENTOS ============ -->
+<section class="panel" style="--c:167,139,250">
+  <div>
+    <div class="k">ANDROID + HOME SERVER · IN PRODUCTION</div>
+    <div class="title"><span class="logo">🪪</span><h2>Documentos</h2></div>
+    <p class="sub">All my personal documents in my pocket, ready to share in two taps, even offline.</p>
+    <p>ID card, driver's license, passport, CV, academic record and the rest, one per screen. A swipe flips a card to its back, a tap copies a number, and "Share" sends a single PDF with both sides through Android's share menu: WhatsApp, email, anything.</p>
+    <ul>
+      <li><b>Keeps itself up to date:</b> my agent server logs into the university system three times a year, requests a fresh academic record and downloads it</li>
+      <li>The portfolio card is a live screenshot of this site, refreshed every morning</li>
+      <li><b>Works offline:</b> every file is named after its content hash, so the phone downloads it once and never has to ask again</li>
+      <li>The documents live only on my own server and the phone: never in git, never in the cloud</li>
+    </ul>
+    <div class="tags"><span>Kotlin</span><span>Python</span><span>Playwright</span><span>Linux</span></div>
+  </div>
+  <div>
+    <div class="phone docs"><div class="ui">
+      <div class="pos"><span>DOCUMENTS</span><span>1 / 9</span></div>
+      <div class="idc">
+        <small>ID CARD · FRONT</small>
+        <div class="row"><span class="ph"></span><div style="flex:1"><div class="ln" style="width:85%"></div><div class="ln" style="width:60%"></div><div class="ln" style="width:70%"></div></div></div>
+        <small>●.●●●.●●●-●</small>
+      </div>
+      <div class="flip">⟷ swipe to flip</div>
+      <div class="chips"><span class="ok">✓ Copied</span><span>Number without dots</span><span>Expiry</span></div>
+      <div class="btn">↗ Share both sides</div>
+      <div class="next">Driver's license</div>
+    </div></div>
+    <p class="cap">A mock of the app, with the data hidden.</p>
   </div>
 </section>
 
